@@ -1,0 +1,851 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QGridLayout" name="gridLayout_2">
+    <item row="0" column="0">
+     <widget class="QStackedWidget" name="stackedWidget">
+      <property name="styleSheet">
+       <string notr="true">#stackedWidget {
+    border-image: url(:/new/prefix2/BKG.png) 0 0 0 0 stretch stretch;
+}
+
+/* 2. مهم جداً: جعل الصفحات الداخلية شفافة عشان الصورة اللي وراهم تبان */
+#stackedWidget &gt; QWidget {
+    background-color: transparent;
+}</string>
+      </property>
+      <property name="currentIndex">
+       <number>1</number>
+      </property>
+      <widget class="QWidget" name="page">
+       <widget class="QFrame" name="loginContainer">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>-1</y>
+          <width>801</width>
+          <height>581</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">/* =======================================================
+   تصميم الحاوية الزجاجية (Glass Container)
+   ======================================================= */
+#loginContainer {
+    /* لون موحد: أسود شفاف بنسبة 60% فقط */
+    background-color: rgba(0, 0, 0, 0.60); 
+    
+    /* حدود موحدة: لون سماوي خفيف */
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-radius: 20px;
+    padding: 10px;
+}
+
+/* =======================================================
+   تصميم العناوين والنصوص (Labels)
+   ======================================================= */
+#loginContainer QLabel {
+    color: #e0ffff; /* لون أبيض مائل للزرقة الخفيفة (مريح للعين) */
+    font-family: &quot;Segoe UI&quot;, Roboto, Helvetica; /* خطوط مودرن */
+    font-size: 14px;
+    font-weight: bold;
+    background: transparent; /* عشان ما يكونش ليهم خلفية تغطي الزجاج */
+}
+
+/* =======================================================
+   تصميم خانات الإدخال (Text Inputs)
+   ======================================================= */
+QLineEdit {
+    /* خلفية شفافة جداً */
+    background-color: rgba(255, 255, 255, 0.1); 
+    border: 1px solid rgba(0, 229, 255, 0.5);
+    border-radius: 8px;
+    color: white;
+    padding: 5px 10px;
+    font-size: 14px;
+}
+QLineEdit:focus {
+    border: 1px solid #00e5ff; /* ينور سماوي لما تكتب */
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* =======================================================
+   تصميم زر الاتصال (Connect Button)
+   ======================================================= */
+QPushButton {
+    /* لون أساسي: تدرج سماوي غامق */
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:0, stop:0 rgba(0, 60, 80, 200), stop:1 rgba(0, 100, 120, 200));
+    border: 1px solid #00e5ff;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 8px;
+}
+
+QPushButton:hover {
+    background-color: rgba(0, 229, 255, 0.3); /* يلمع لما تقف عليه */
+}
+
+QPushButton:pressed {
+    background-color: #00e5ff;
+    color: black;
+}
+/* =======================================================
+   تصميم رسالة الحالة (Status Label)
+   ======================================================= */
+/* افترضت أنك سميته lblStatus */
+</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QPushButton" name="btn_connect">
+         <property name="geometry">
+          <rect>
+           <x>260</x>
+           <y>350</y>
+           <width>251</width>
+           <height>41</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Connecto to the server</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label">
+         <property name="geometry">
+          <rect>
+           <x>260</x>
+           <y>70</y>
+           <width>251</width>
+           <height>71</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">font: 18pt &quot;Segoe UI&quot;;</string>
+         </property>
+         <property name="text">
+          <string>Server Connection</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_2">
+         <property name="geometry">
+          <rect>
+           <x>420</x>
+           <y>230</y>
+           <width>63</width>
+           <height>20</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Port</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_3">
+         <property name="geometry">
+          <rect>
+           <x>260</x>
+           <y>230</y>
+           <width>63</width>
+           <height>20</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Server IP</string>
+         </property>
+        </widget>
+        <widget class="QLineEdit" name="line_ip">
+         <property name="geometry">
+          <rect>
+           <x>260</x>
+           <y>260</y>
+           <width>151</width>
+           <height>28</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QLineEdit" name="line_port">
+         <property name="geometry">
+          <rect>
+           <x>422</x>
+           <y>260</y>
+           <width>91</width>
+           <height>28</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QLabel" name="lbl_status">
+         <property name="geometry">
+          <rect>
+           <x>262</x>
+           <y>300</y>
+           <width>251</width>
+           <height>31</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">#lblStatus {
+    color: #ff6b6b; /* لون محايد أو يميل للأحمر في البداية */
+    font-size: 13px;
+    font-weight: normal;
+    qproperty-alignment: AlignCenter;
+    margin-top: 10px;
+}</string>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="page_2">
+       <widget class="QFrame" name="frame_soil">
+        <property name="geometry">
+         <rect>
+          <x>-1</x>
+          <y>-1</y>
+          <width>381</width>
+          <height>571</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">/* =======================================================
+   تصميم فريم الرطوبة (Soil Frame)
+   ======================================================= */
+/* تنسيق العنوان */
+#frame_soil {
+    /* الحل هنا: قللنا الرقم الأخير من 0.95 لـ 0.65 */
+    /* كده هيبقى لونه أسود شفاف يبين الخلفية */
+background-color: rgba(0, 0, 0, 0.60); 
+    
+    /* حدود موحدة: لون سماوي خفيف */
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-radius: 20px;
+    padding: 10px;
+}
+
+#lbl_soil_title {
+    color: #00e5ff;
+    font-weight: bold;
+    font-size: 18px;
+    /* خلفية سوداء خاصة للعنوان بس */
+    background-color: rgba(0, 0, 0, 0.85);
+    
+    /* تدوير الحواف عشان تبقى شكلها كبسولة */
+    border-radius: 15px;
+    
+    /* حدود خفيفة */
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    
+    /* مسافات عشان الكلام ميكونش لازق في الحواف */
+    padding: 5px 15px;
+    
+    /* تظبيط الهوامش */
+    margin-bottom: 10px;
+}
+/* تنسيق رقم النسبة المئوية تحت البار */
+#lbl_soil_value {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    qproperty-alignment: AlignCenter;
+    margin-top: 5px;
+}
+
+/* =======================================================
+   تصميم بار الرطوبة (Vertical Progress Bar)
+   ======================================================= */
+#bar_soil {
+    /* جسم البار وهو فاضي */
+    border: 1px solid #555; /* حدود رمادية */
+    border-radius: 10px;    /* زوايا دائرية */
+    background-color: rgba(0, 0, 0, 0.6); /* خلفية سوداء شفافة */
+    text-align: center;
+}
+
+/* الجزء الممتلئ (المياه/الرطوبة) */
+#bar_soil::chunk {
+    /* تدرج لوني من الأخضر للتركواز */
+    background-color: qlineargradient(spread:pad, x1:0, y1:1, x2:0, y2:0, 
+                                      stop:0 rgba(0, 150, 0, 255), 
+                                      stop:1 rgba(0, 255, 127, 255));
+    border-radius: 8px; /* عشان الـ Chunk نفسه يكون دائري */
+    margin: 3px; /* مسافة صغيرة عشان يبان زي الكبسولة جوه الإطار */
+}</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QLabel" name="lbl_soil_title">
+         <property name="geometry">
+          <rect>
+           <x>30</x>
+           <y>10</y>
+           <width>331</width>
+           <height>51</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">font: 14pt &quot;Segoe UI&quot;;</string>
+         </property>
+         <property name="text">
+          <string>Soil Moisture</string>
+         </property>
+        </widget>
+        <widget class="QProgressBar" name="bar_soil">
+         <property name="geometry">
+          <rect>
+           <x>27</x>
+           <y>62</y>
+           <width>331</width>
+           <height>421</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">font: 22pt &quot;Segoe UI&quot;;</string>
+         </property>
+         <property name="value">
+          <number>20</number>
+         </property>
+         <property name="textVisible">
+          <bool>true</bool>
+         </property>
+         <property name="orientation">
+          <enum>Qt::Orientation::Vertical</enum>
+         </property>
+        </widget>
+        <widget class="QLabel" name="lbl_soil_value">
+         <property name="geometry">
+          <rect>
+           <x>30</x>
+           <y>490</y>
+           <width>331</width>
+           <height>20</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Threshold    30%</string>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="btn_restart">
+         <property name="geometry">
+          <rect>
+           <x>30</x>
+           <y>490</y>
+           <width>90</width>
+           <height>29</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">
+#btn_restart {
+    border: 1px solid #666;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #ccc;
+    font-size: 12px;
+}
+#btn_restart:hover {
+    border: 1px solid white;
+    color: white;
+}</string>
+         </property>
+         <property name="text">
+          <string>Restart</string>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="btn_next">
+         <property name="geometry">
+          <rect>
+           <x>270</x>
+           <y>490</y>
+           <width>90</width>
+           <height>29</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">#btn_next {
+    border: 1px solid #666;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #ccc;
+    font-size: 12px;
+}
+#btn_next:hover {
+    border: 1px solid white;
+    color: white;
+}</string>
+         </property>
+         <property name="text">
+          <string>Next</string>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QFrame" name="frame_status">
+        <property name="geometry">
+         <rect>
+          <x>379</x>
+          <y>-1</y>
+          <width>401</width>
+          <height>281</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">/* =======================================================
+   تصميم فريم الحالة (Status Frame)
+   ======================================================= */
+
+/* 1. عنوان الفريم */
+#frame_status {
+    /* الحل هنا: قللنا الرقم الأخير من 0.95 لـ 0.65 */
+    /* كده هيبقى لونه أسود شفاف يبين الخلفية */
+background-color: rgba(0, 0, 0, 0.60); 
+    
+    /* حدود موحدة: لون سماوي خفيف */
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-radius: 20px;
+    padding: 10px;
+}
+#lbl_title, #lbl_status_title {
+    color: #00e5ff;
+    font-weight: bold;
+    font-size: 18px;
+    
+    /* خلفية سوداء خاصة للعنوان بس */
+    background-color: rgba(0, 0, 0, 0.85);
+    
+    /* تدوير الحواف عشان تبقى شكلها كبسولة */
+    border-radius: 15px;
+    
+    /* حدود خفيفة */
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    
+    /* مسافات عشان الكلام ميكونش لازق في الحواف */
+    padding: 5px 15px;
+    
+    /* تظبيط الهوامش */
+    margin-bottom: 10px;
+}
+
+/* 2. التصميم الأساسي لمؤشرات الحالة (موتور ومطر) */
+/* =======================================================
+   تصميم مؤشرات الحالة (موتور ومطر) - نسخة &quot;الكبسولة الغامقة&quot;
+   ======================================================= */
+#lbl_pump_status, #lbl_rain_status {
+    /* 1. الخلفية: سوداء تقيلة جداً (90% تعتيم) عشان تغطي صورة الخلفية تماماً */
+    background-color: rgba(0, 0, 0, 0.90); 
+    
+    /* 2. الحدود: تفضل موجودة بلون خفيف */
+    border: 1px solid rgba(255, 255, 255, 0.3); 
+    
+    /* 3. الشكل العام */
+    border-radius: 12px;       /* تدوير الحواف */
+    color: white;              /* لون النص المبدئي */
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px;             /* مساحة مريحة للكلام */
+    margin: 8px 5px;           /* مسافات عشان يبعدوا عن بعض */
+}
+</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout">
+         <item>
+          <widget class="QLabel" name="lbl_status_title">
+           <property name="styleSheet">
+            <string notr="true">font: 18pt &quot;Segoe UI&quot;;
+</string>
+           </property>
+           <property name="text">
+            <string>System Status</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lbl_pump_status">
+           <property name="text">
+            <string>PUMP OFF 🛑</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lbl_rain_status">
+           <property name="text">
+            <string>☀️ NO RAIN</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QFrame" name="frame_weather">
+        <property name="geometry">
+         <rect>
+          <x>379</x>
+          <y>279</y>
+          <width>401</width>
+          <height>251</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">/* =======================================================
+   تصميم فريم الطقس (Weather Frame)
+   ======================================================= */
+#frame_weather {
+    /* الحل هنا: قللنا الرقم الأخير من 0.95 لـ 0.65 */
+    /* كده هيبقى لونه أسود شفاف يبين الخلفية */
+background-color: rgba(0, 0, 0, 0.60); 
+    
+    /* حدود موحدة: لون سماوي خفيف */
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-radius: 20px;
+    padding: 10px;
+}
+
+/* 1. عنوان الفريم */
+#lbl_weather_title {
+    color: #00e5ff;
+    font-size: 14px;
+    font-weight: bold;
+    qproperty-alignment: AlignCenter;
+    margin-bottom: 5px;
+    background: transparent; /* مش محتاج خلفية هنا */
+}
+
+/* 2. تصميم أرقام الحرارة (لون ذهبي/برتقالي) */
+#lbl_temp_val {
+    color: #ffaa00; /* برتقالي مضيء */
+    font-size: 22px; /* خط كبير */
+    font-weight: bold;
+    border: 1px solid rgba(255, 170, 0, 0.3); /* برواز خفيف */
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.5); /* خلفية داخلية خفيفة */
+    margin-right: 5px; /* مسافة بينه وبين الرطوبة */
+}
+
+/* 3. تصميم أرقام الرطوبة (لون أزرق مائي) */
+#lbl_hum_val {
+    color: #00bfff; /* أزرق سماوي */
+    font-size: 22px;
+    font-weight: bold;
+    border: 1px solid rgba(0, 191, 255, 0.3);
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    margin-left: 5px;
+}</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_2">
+         <item>
+          <widget class="QLabel" name="lbl_weather_title">
+           <property name="styleSheet">
+            <string notr="true">font: 18pt &quot;Segoe UI&quot;;
+</string>
+           </property>
+           <property name="text">
+            <string>Weather Data</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="horizontalLayout">
+           <item>
+            <widget class="QLabel" name="lbl_temp_val">
+             <property name="text">
+              <string>🌡️ 25°C</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_hum_val">
+             <property name="text">
+              <string>💧 45%</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="page_3">
+       <widget class="QFrame" name="frame_control">
+        <property name="geometry">
+         <rect>
+          <x>11</x>
+          <y>11</y>
+          <width>756</width>
+          <height>228</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">#frame_control {
+    background-color: rgba(0, 0, 0, 0.92); /* أسود شفاف تقيل */
+    border: 1px solid rgba(0, 255, 255, 0.4); /* حدود سماوي */
+    border-radius: 20px;
+    padding: 20px;
+    margin: 5px;
+}
+
+#btn_pump_toggle {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 2px solid #555;
+    border-radius: 15px;
+    color: #ddd;
+    font-size: 24px;
+    font-weight: bold;
+}
+#btn_pump_toggle:checked { /* لما يشتغل */
+    background-color: rgba(0, 255, 127, 0.15);
+    border: 2px solid #00ff7f;
+    color: #00ff7f;
+}
+#slider_speed::groove:horizontal {
+    border: 1px solid #333;
+    height: 10px;
+    background: #222;
+    border-radius: 5px;
+}
+#slider_speed::handle:horizontal {
+    background: #00e5ff;
+    width: 24px;
+    height: 24px;
+    margin: -7px 0;
+    border-radius: 12px;
+}
+
+/* 4. ليبل السرعة */
+#lbl_speed_val {
+    color: #00e5ff;
+    font-size: 18px;
+    font-weight: bold;
+}</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QPushButton" name="btn_pump_toggle">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>80</y>
+           <width>711</width>
+           <height>141</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>START PUMP ⚙️</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+        </widget>
+        <widget class="QSlider" name="slider_speed">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>10</y>
+           <width>721</width>
+           <height>51</height>
+          </rect>
+         </property>
+         <property name="maximum">
+          <number>100</number>
+         </property>
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+        </widget>
+        <widget class="QLabel" name="lbl_speed_val">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>50</y>
+           <width>721</width>
+           <height>20</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>Speed: 0%</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QFrame" name="frame_terminal">
+        <property name="geometry">
+         <rect>
+          <x>11</x>
+          <y>246</y>
+          <width>756</width>
+          <height>241</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">/* 5. التيرمينال (الشاشة) */
+#frame_terminal {
+    background-color: rgba(0, 0, 0, 0.92); /* أسود شفاف تقيل */
+    border: 1px solid rgba(0, 255, 255, 0.4); /* حدود سماوي */
+    border-radius: 20px;
+    padding: 20px;
+    margin: 5px;
+}
+
+#txt_log {
+    background-color: transparent;
+    border: none;
+    color: #00ff00; /* أخضر */
+    font-family: &quot;Consolas&quot;, monospace;
+    font-size: 14px;
+}
+
+/* 6. سطر الأوامر (Input) */
+#txt_command {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: none;
+    border-bottom: 1px solid #444;
+    color: #00ff7f;
+    font-family: &quot;Consolas&quot;, monospace;
+    font-size: 14px;
+    padding: 5px;
+}
+#lbl_prompt {
+    color: #00ff7f;
+    font-weight: bold;
+    font-size: 18px;
+}</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QWidget" name="layoutWidget">
+         <property name="geometry">
+          <rect>
+           <x>0</x>
+           <y>10</y>
+           <width>761</width>
+           <height>231</height>
+          </rect>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_4">
+          <item>
+           <widget class="QTextEdit" name="txt_log">
+            <property name="styleSheet">
+             <string notr="true"/>
+            </property>
+            <property name="readOnly">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_2">
+            <item>
+             <widget class="QLabel" name="lbl_prompt">
+              <property name="text">
+               <string>&gt;</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="txt_command"/>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+       <widget class="QPushButton" name="btn_prev">
+        <property name="geometry">
+         <rect>
+          <x>30</x>
+          <y>490</y>
+          <width>91</width>
+          <height>31</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">#btn_prev {
+    border: 1px solid #666;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #ccc;
+    font-size: 12px;
+}
+#btn_prev:hover { /* لازقين في بعض */
+    border: 1px solid white;
+    color: white;
+}</string>
+        </property>
+        <property name="text">
+         <string>Previous</string>
+        </property>
+       </widget>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>800</width>
+     <height>25</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
