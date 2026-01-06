@@ -1,0 +1,22 @@
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-Bus Object Introspection 1.0//EN"
+  "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+
+<node>
+    <interface name="org.example.WaterBump">
+        
+        <!-- Property for motor state -->
+        <property name="motorState" type="b" access="read"></property>
+        
+        <!-- method to teurn off-->
+        <method name="turnOFF"></method>
+        
+        <!-- method to teurn on-->
+        <method name="turnON"></method>
+
+        <!-- Signal to notyfy when the state changes -->
+        <signal name="StateChanged">
+            <arg type="b" name="newState"></arg>
+        </signal>
+
+    </interface>
+</node>

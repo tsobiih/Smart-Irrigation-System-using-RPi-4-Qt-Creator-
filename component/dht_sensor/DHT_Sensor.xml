@@ -1,0 +1,25 @@
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-Bus Object Introspection 1.0//EN"
+  "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+
+<node>
+    <interface name="org.example.DHTSensor">
+
+        <property name="temperature" type="d" access="read"/>
+        <property name="humidity" type="d" access="read"/>
+
+        <method name="getDHTSensor">
+            <arg name="reading" type="d" direction="out"/>
+            <arg name="wanted" type="i" direction="in"/>
+        </method>
+
+
+        <signal name="temperatureChanged">
+            <arg name="currentTemp" type="d"/>
+        </signal>
+
+        <signal name="humidityChanged">
+            <arg name="currentHumidity" type="d"/>
+        </signal>
+        
+    </interface>
+</node>

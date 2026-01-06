@@ -1,0 +1,21 @@
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-Bus Object Introspection 1.0//EN"
+  "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+
+<node>
+
+    <interface name="org.example.SoilMoisture">
+        <!-- proprty for threshold configrable -->
+         <property name="threshold" type="int" access="readwrite"></property>
+
+         <!-- Method to read the moisture -->
+          <method name="getSoilMoisture">
+            <arg type="int" direction="out" name="moisture"></arg>
+          </method>
+
+          <!-- signal to emmit when soil moisture falls below threshold -->
+          <signal name="moistureLow">
+            <arg type="int" name="currentMoisture"></arg>
+          </signal>
+          
+    </interface>
+</node>

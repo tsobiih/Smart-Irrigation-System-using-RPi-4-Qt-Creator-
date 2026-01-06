@@ -1,0 +1,21 @@
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-Bus Object Introspection 1.0//EN"
+  "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+
+  <node>      
+    <interface name="org.example.RainSensor">
+
+        <!-- property for rain state -->
+        <property name="rainState" type="b" access="read"></property>
+
+        <!-- method to get the rain state from the sensor -->
+        <method name="getRainState">
+            <arg type="b" name="isRaining" direction="out"></arg>
+        </method>
+
+        <!-- Signal to inform the system -->
+        <signal name="rainChanged">
+            <arg type="b" name="isRaining"></arg>
+        </signal>
+
+    </interface>
+  </node>
