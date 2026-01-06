@@ -60,7 +60,7 @@ The desktop interface is built using the **Qt Framework** for real-time visualiz
 ## 🔌 Hardware & Circuit Design
 Hardware logic is verified through simulation and follows standard pinout references.
 * **Wiring:** Detailed pin descriptions and connections are available in the **Proteus** project file in the `circuit-design` branch.
-* **Reference:** All GPIO mapping is based on [Pinout.xyz].
+* **Reference:** All GPIO mapping is based on [https://pinout.xyz/].
 * **Sensors Integrated:**
   * **DHT Sensor:** For Ambient Temperature & Humidity.
   * **Soil Moisture Sensor:** To detect volumetric water content.
