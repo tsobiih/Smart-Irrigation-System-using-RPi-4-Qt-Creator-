@@ -51,59 +51,25 @@ sudo ./dhtf
 ---
 
 ## 💻 Desktop Application (Qt Client-side)
-
 The desktop interface is built using the **Qt Framework** for real-time visualization and manual control.
-
-* 
-**Setup:** Open the `.pro` file in **Qt Creator** on your Windows machine.
-
-
-* 
-**Manual Overrides:** Users can manually control the pump and adjust its speed through the interface.
-
-
+* **Setup:** Open the `.pro` file in **Qt Creator** on your Windows machine.
+* **Manual Overrides:** Users can manually control the pump and adjust its speed through the interface.
 * **Communication:** Update the Raspberry Pi's IP address in the client code to match your device's IP.
-
 ---
 
 ## 🔌 Hardware & Circuit Design
-
 Hardware logic is verified through simulation and follows standard pinout references.
-
 * **Wiring:** Detailed pin descriptions and connections are available in the **Proteus** project file in the `circuit-design` branch.
 * **Reference:** All GPIO mapping is based on [Pinout.xyz].
 * **Sensors Integrated:**
-* 
-**DHT Sensor:** For Ambient Temperature & Humidity.
-
-
-* 
-**Soil Moisture Sensor:** To detect volumetric water content.
-
-
-* 
-**Rain Sensor:** To immediately stop watering when rain starts.
-
-
-* 
-**Submersible Pump:** Controlled via GPIO pins of the Raspberry Pi.
-
-
-
-
-
+  * **DHT Sensor:** For Ambient Temperature & Humidity.
+  * **Soil Moisture Sensor:** To detect volumetric water content.
+  * **Rain Sensor:** To immediately stop watering when rain starts.
+  * **Submersible Pump:** Controlled via GPIO pins of the Raspberry Pi.
 ---
 
 ## 📁 Branch Organization
 
-* 
-`pi-server`: C++ source code for data collection and pump logic.
-
-
-* 
-`desktop-client`: Qt application source files for the dashboard.
-
-
+* `pi-server`: C++ source code for data collection and pump logic.
+* `desktop-client`: Qt application source files for the dashboard.
 * `circuit-design`: Proteus simulation files and wiring documentation.
-
-Would you like me to help you add the specific GPIO pin numbers to the hardware section?
